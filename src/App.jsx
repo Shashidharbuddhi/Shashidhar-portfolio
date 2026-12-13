@@ -1,69 +1,11 @@
-import { useEffect } from 'react'
-import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import Education from './components/Education.jsx'
-import Skills from './components/Skills.jsx'
-import Projects from './components/Projects.jsx'
-import ExperienceCarousel from './components/ExperienceCarousel.jsx'
-import Achievements from './components/Achievements.jsx'
-import ResumeSection from './components/ResumeSection.jsx'
-import Contact from './components/Contact.jsx'
-import FloatingParticles from './components/FloatingParticles.jsx'
-
-const useSpotlight = () => {
-  useEffect(() => {
-    let frame = null
-    const handleMove = (event) => {
-      const { clientX, clientY } = event
-      if (frame) return
-      frame = window.requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--spotlight-x', `${clientX}px`)
-        document.documentElement.style.setProperty('--spotlight-y', `${clientY}px`)
-        document.documentElement.style.setProperty('--cursor-x', `${clientX}px`)
-        document.documentElement.style.setProperty('--cursor-y', `${clientY}px`)
-        frame = null
-      })
-    }
-
-    window.addEventListener('mousemove', handleMove)
-    return () => {
-      window.removeEventListener('mousemove', handleMove)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
-  }, [])
-}
-
-function App() {
-  useSpotlight()
-
-  return (
-    <div className="relative min-h-screen overflow-hidden bg-navy-900 text-slate-100">
-      <div className="spotlight" />
-      <div className="cursor-glow" />
-      <FloatingParticles />
-      <Navbar />
-      <main className="relative z-10">
-        <Hero />
-        <div className="section-divider" />
-        <About />
-        <div className="section-divider" />
-        <Education />
-        <div className="section-divider" />
-        <Skills />
-        <div className="section-divider" />
-        <Projects />
-        <div className="section-divider" />
-        <ExperienceCarousel />
-        <div className="section-divider" />
-        <Achievements />
-        <div className="section-divider" />
-        <ResumeSection />
-        <div className="section-divider" />
-        <Contact />
-      </main>
-    </div>
-  )
-}
-
+import {useEffect,useState} from 'react'
+import {profile,education,skillGroups,projects,experiences,achievements} from './data/portfolio'
+import './App.css'
+const labels=['ASYNC DELIVERY','AGILE SYSTEMS','PUBLISHING','APPLIED AI']
+const base=import.meta.env.BASE_URL
+const artwork=['mailqueue','jiralite','blogify','diagnomind']
+function Graphic({index=0}){return <img src={base+'projects/'+artwork[index]+'.svg'} alt={labels[index]+' conceptual project artwork'} loading="lazy" width="960" height="540"/>}
+function Credentials(){return <div className="credentials"><div className="credential-heading"><span>03.1 / DOCUMENT ARCHIVE</span><h3>CERTIFICATES.</h3></div><div className="certificate-grid">{[{id:'flipkart',title:'Flipkart GRiD 8.0',detail:'National Semifinalist / 25 September 2026'},{id:'caterpillar',title:'Caterpillar — Inside the Machines 2026',detail:'Certificate of participation'}].map(c=><article key={c.id}><a href={base+'certificates/'+c.id+'.pdf'} target="_blank" rel="noreferrer"><img src={base+'certificates/'+c.id+'.png'} alt={c.title+' original certificate'} loading="lazy"/></a><div className="certificate-info"><h4>{c.title}</h4><p>{c.detail}</p><a href={base+'certificates/'+c.id+'.pdf'} target="_blank" rel="noreferrer">VIEW ORIGINAL PDF ↗</a></div></article>)}</div></div>}
+function Coding(){return <div className="coding"><div><span>03.2 / PROBLEM SOLVING</span><h3>300+</h3><p>DSA problems solved across LeetCode, GeeksforGeeks and NeetCode.</p></div><div><span>LEETCODE / PUBLIC PROFILE</span><h4>shashidhar_b18</h4><p>Explore current submissions, badges and platform-specific statistics on the official profile.</p><a className="button" href={profile.leetcode} target="_blank" rel="noreferrer">VIEW LEETCODE ↗</a></div></div>}
+function App(){const [github,setGithub]=useState(null);const [filter,setFilter]=useState('all');const [motion,setMotion]=useState(true);const [progress,setProgress]=useState(0);useEffect(()=>{const c=new AbortController();fetch('https://api.github.com/users/Shashidharbuddhi',{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(setGithub).catch(()=>{});return()=>c.abort()},[]);useEffect(()=>{const update=()=>setProgress(window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight));update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[]);useEffect(()=>{if(!motion||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrived');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));return()=>observer.disconnect()},[motion,filter]);return <div className={motion?'site motion':'site'}><div className="progress" style={{transform:`scaleX(${progress})`}}/><a className="skip" href="#main">Skip to content</a><header><a className="logo" href="#home">SB<span>®</span></a><nav>{['work','profile','record','contact'].map((s,i)=><a key={s} href={'#'+s}>0{i+1} / {s}</a>)}</nav><button className="motion-toggle" onClick={()=>setMotion(v=>!v)} aria-pressed={motion}>MOTION {motion?'ON':'OFF'}</button></header><main id="main"><section id="home" className="hero"><div className="hero-meta"><span>INDEPENDENT PORTFOLIO / 2026</span><span>{profile.location}</span></div><h1>SHASHIDHAR<span>BUDDHI<span className="period">.</span></span></h1><div className="hero-bottom"><div><p className="kicker">SOFTWARE / SYSTEMS / AI</p><p className="intro">I build software with a focus on backend systems, reliability and intelligent applications.</p><a className="button" href="#work">SELECTED WORK <span>↘</span></a></div><div className="hero-art" aria-hidden="true"><div className="orbit">✳</div><span>SB / FORM 001</span></div><div className="hero-side"><span>AVAILABLE FOR INTERNSHIPS</span><a href={import.meta.env.BASE_URL+'resume.pdf'}>RESUME ↗</a><a href={profile.github}>GITHUB ↗</a><a href={profile.leetcode}>LEETCODE ↗</a></div></div></section><div className="ticker" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><span key={i}>BUILD / TEST / ITERATE / ENGINEER &nbsp; ✳ &nbsp; </span>)}</div></div><div className="metrics">{[[education.cgpa,'ACADEMIC SCORE'],['300+','DSA PROBLEMS'],['04','SELECTED PROJECTS'],['2027','GRADUATION']].map(([v,l])=><div key={l}><strong>{v}</strong><small>{l}</small></div>)}</div><section id="work" className="section"><div className="section-head"><span>01 / INDEX</span><h2>SELECTED<br/>WORK.</h2><div className="filters">{['all','software','ai'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div></div><div className="project-grid">{projects.map((p,i)=>(filter==='all'||(filter==='ai')===(i===3))&&<article className={'project reveal p'+i} key={p.title}><div className="project-meta"><span>0{i+1} / {labels[i]}</span><span>{i===0?'FEATURED':'PROJECT'}</span></div><div className="graphic"><Graphic index={i}/></div><div className="project-body"><h3>{p.title}</h3><p>{p.description}</p><ul>{p.features.map(f=><li key={f}>{f}</li>)}</ul><p className="tags">{p.tech.join(' / ')}</p><div className="links">{p.live&&<a href={p.live} target="_blank" rel="noreferrer">LIVE DEMO ↗</a>}<a href={p.github} target="_blank" rel="noreferrer">{p.github===profile.github?'GITHUB PROFILE':'SOURCE CODE'} ↗</a></div></div></article>)}</div></section><section id="profile" className="section inverse"><div className="section-head"><span>02 / PROFILE</span><h2>THE<br/>ENGINEER.</h2></div><div className="profile-grid"><div><p className="intro">{profile.subheadline}</p><h3>{education.university}</h3><p>{education.degree}</p><p>{education.duration} / {education.cgpa}</p>{education.highlights.map(h=><p key={h}>{h}</p>)}</div><div className="skills">{skillGroups.map(g=><div key={g.title}><strong>{g.title}</strong><span>{g.skills.join(' / ')}</span></div>)}</div></div></section><section id="record" className="section"><div className="section-head"><span>03 / RECORD</span><h2>PROOF OF<br/>WORK.</h2></div><div className="record">{achievements.map((a,i)=><div className="record-row reveal" key={a}><span>0{i+1}</span><h3>{a}</h3><span>↗</span></div>)}</div><Credentials/><Coding/><div className="experience">{experiences.map(e=><div key={e.title}><h3>{e.title}</h3><p>{e.description}</p></div>)}</div><div className="metrics"><div><strong>{github?.public_repos??'—'}</strong><small>PUBLIC REPOSITORIES</small></div><div><strong>{github?.followers??'—'}</strong><small>GITHUB FOLLOWERS</small></div><div><a href={profile.github}>GITHUB ↗</a><a href={profile.leetcode}>LEETCODE ↗</a><small>{github?'LIVE PUBLIC API':'DATA UNAVAILABLE / LOADING'}</small></div></div></section><section id="contact" className="section inverse"><div className="section-head"><span>04 / CONTACT</span><h2>LET'S<br/>BUILD.</h2></div><p className="intro">{profile.cta}</p><div className="links"><a href={'mailto:'+profile.email}>{profile.email} ↗</a><a href={profile.linkedin}>LINKEDIN ↗</a><a href={profile.github}>GITHUB ↗</a><a href={profile.leetcode}>LEETCODE ↗</a></div></section></main><footer>SB / BRUTALIST <a href="#home">BACK TO TOP ↑</a></footer></div>}
 export default App

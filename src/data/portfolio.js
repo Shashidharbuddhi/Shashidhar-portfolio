@@ -9,6 +9,7 @@ export const profile = {
   location: 'Bengaluru, India',
   email: 'shashidharbuddhi@gmail.com',
   github: 'https://github.com/Shashidharbuddhi',
+  leetcode: 'https://leetcode.com/u/shashidhar_b18/',
   linkedin: 'https://www.linkedin.com/in/shashidhar-buddhi-0a06642b7/',
 }
 
@@ -19,7 +20,7 @@ export const education = {
   university: 'Jain (Deemed-to-be) University',
   degree: 'Bachelor of Technology - Artificial Intelligence',
   duration: 'Aug 2023 - May 2027',
-  cgpa: '9.35 / 10',
+  cgpa: '9.38 / 10',
   highlights: [
     '10th ICSE The Oxford English School - 87.6%',
     '12th CBSE Sri Chaitanya Techno School - 72.2%',
@@ -77,6 +78,15 @@ export const skillGroups = [
 
 export const projects = [
   {
+    title: 'MailQueue - Email Scheduler',
+    description: 'An asynchronous email scheduling engine with a React dashboard, persistent jobs and a dedicated delivery worker.',
+    features: ['Transactional outbox and delayed jobs', 'Retry and rate-limit coordination', 'Searchable delivery dashboard', 'Ethereal SMTP test delivery'],
+    tech: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Elasticsearch'],
+    live: 'https://outbox-labs-email-scheduler-rosy.vercel.app/',
+    github: 'https://github.com/Shashidharbuddhi/MailQueue-Email-Scheduler',
+    featured: true,
+  },
+  {
     title: 'JiraLite - Agile Project Management Platform',
     description:
       'A Jira-inspired Agile project management platform with Kanban workflows, sprint-based task tracking, role-based collaboration, and scalable REST APIs.',
@@ -90,19 +100,6 @@ export const projects = [
     live: 'https://jira-lite-one.vercel.app',
     github: 'https://github.com/Shashidharbuddhi',
     featured: true,
-  },
-  {
-    title: 'FinCa - Farmer Supply Chain using Blockchain',
-    description:
-      'A blockchain-powered agricultural supply chain platform focused on transparency, traceability, and reducing middlemen between farmers and consumers.',
-    features: [
-      'Farmer-to-consumer transparency',
-      'Product traceability and trust building',
-      'Secure blockchain records',
-    ],
-    tech: ['Blockchain', 'Web Development'],
-    live: 'https://finca-opal.vercel.app/',
-    github: 'https://github.com/Shashidharbuddhi',
   },
   {
     title: 'Blogify App',
@@ -124,7 +121,7 @@ export const projects = [
 
 export const experiences = [
   {
-    title: 'Caterpillar - Inside the Machines 2026',
+    title: 'Caterpillar - Inside the Machine 2026',
     description:
       "Selected among the top 5 university students to attend Caterpillar's industrial innovation and manufacturing experience program.",
   },
@@ -141,7 +138,8 @@ export const experiences = [
 ]
 
 export const achievements = [
-  'Solved 200+ DSA problems',
-  'Top 5 selected for Caterpillar Inside the Machines 2026',
+  'Solved 300+ Data Structures and Algorithms problems across LeetCode, GFG and NeetCode',
+  'Selected for Caterpillar Inside the Machine 2026; ranked in the university’s top five',
+  'National Semifinalist in Flipkart GRiD 8.0, a large-scale software engineering challenge',
   'Hackathon experience (CIDECODE)',
 ]
