@@ -98,7 +98,7 @@ export const projects = [
     ],
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API'],
     live: 'https://jira-lite-one.vercel.app',
-    github: 'https://github.com/Shashidharbuddhi',
+    github: 'https://github.com/Shashidharbuddhi/JiraLite',
     featured: true,
   },
   {
@@ -107,7 +107,7 @@ export const projects = [
       'A blog publishing platform built with Node.js and Express.js that lets authors upload posts with clean UI styling.',
     features: ['Author-based blog uploads', 'Express.js routing', 'Bootstrap styling'],
     tech: ['Node.js', 'Express.js', 'Bootstrap'],
-    github: 'https://github.com/Shashidharbuddhi',
+    github: 'https://github.com/Shashidharbuddhi/Blogify',
   },
   {
     title: 'DiagnoMind',
@@ -115,7 +115,7 @@ export const projects = [
       'An intelligent healthcare platform leveraging machine learning for smart diagnostics and health insights with reasoning over clinical datasets.',
     features: ['MIMIC-IV dataset exploration', 'BERT-based model reasoning'],
     tech: ['AI', 'Machine Learning', 'Healthcare'],
-    github: 'https://github.com/Shashidharbuddhi',
+    github: 'https://github.com/Shashidharbuddhi/Diagnomind---Cognitive-health-care',
   },
 ]
 
